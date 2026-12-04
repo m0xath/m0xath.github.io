@@ -1,0 +1,119 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="تجربتي مع ثلاث شهادات في اختبار الاختراق، من ناحية المحتوى والتحضير لكل اختبار."><meta name="theme-color" content="#000"><script>(function(){const accentPresets = [["#ff5550","#ffdb00","#3d94ff"],["#ff5447","#ffd000","#4c9bff"],["#ff5752","#ffe219","#3592ff"],["#ff554b","#ffcf16","#4699ff"],["#ff5954","#ffdd24","#2694ff"],["#ff514a","#ffd91a","#388fff"],["#ff5748","#ffe600","#3e92ff"],["#ff5b56","#ffd500","#4597ff"],["#ff5635","#ffd800","#1a94ff"],["#ff603b","#fff033","#2da8ff"],["#ff5648","#ffc700","#668fff"],["#ff6460","#ffe92d","#338fff"],["#fa593d","#ffce00","#46adff"],["#ff6352","#ffeb08","#6f8bff"],["#ff5240","#fff000","#309dff"],["#ff694b","#ffd52e","#5b9eff"],["#ff5d4a","#ffe700","#4990ff"],["#fc614a","#ffdf0d","#23abff"],["#ff6344","#ffc917","#578eff"],["#ff5c52","#fff246","#369fff"],["#ff7800","#22e7a5","#a180ff"],["#ffd031","#37e4de","#a58aff"],["#ff5740","#b8ed2f","#26d5ff"],["#ff8c28","#19d8fc","#92ee3b"],["#ff6643","#42e589","#5dafff"],["#ffa83b","#32dcc2","#8f84ff"],["#ff773d","#bcf033","#55b8ff"],["#ffdf38","#36df80","#ad85ff"],["#ffda08","#31f08a","#43acff"],["#fa4340","#0be0df","#a3ea27"],["#ffb024","#23e64d","#a466ff"],["#ff730c","#17c0ff","#8ce830"],["#ffea00","#00dba8","#9878ff"],["#65e83e","#2dd7fc","#846bff"],["#ff492e","#ffe533","#726dff"],["#ff3d2e","#a873ff","#8fed23"]];
+
+      (() => {
+        const root = document.documentElement;
+        const paletteKey = 'm0xath-accents';
+        const accentProperties = ['--brand-accent', '--title-accent', '--action-accent'];
+
+        const applyAccents = (rotate = false) => {
+          let preset = Math.floor(Math.random() * accentPresets.length);
+          let rotation = Math.floor(Math.random() * accentProperties.length);
+
+          try {
+            const saved = JSON.parse(sessionStorage.getItem(paletteKey) ?? 'null');
+            if (
+              Number.isInteger(saved?.preset) && saved.preset >= 0 && saved.preset < accentPresets.length &&
+              Number.isInteger(saved.rotation) && saved.rotation >= 0 && saved.rotation < accentProperties.length
+            ) {
+              preset = saved.preset;
+              rotation = saved.rotation;
+              if (rotate) {
+                const presetOffset = 1 + Math.floor(Math.random() * (accentPresets.length - 1));
+                const rotationOffset = Math.random() < 0.5 ? 1 : 2;
+                preset = (preset + presetOffset) % accentPresets.length;
+                rotation = (rotation + rotationOffset) % accentProperties.length;
+              }
+            }
+            sessionStorage.setItem(paletteKey, JSON.stringify({ preset, rotation }));
+          } catch {
+            // A new random palette still works when session storage is inaccessible.
+          }
+
+          accentProperties.forEach((property, index) => {
+            root.style.setProperty(property, accentPresets[preset][(index + rotation) % accentProperties.length]);
+          });
+        };
+
+        applyAccents(performance.getEntriesByType('navigation')[0]?.type === 'reload');
+        window.addEventListener('pageshow', (event) => {
+          if (event.persisted) applyAccents();
+        });
+      })();
+    })();</script><link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=2"><link rel="canonical" href="https://m0xath.github.io/ar/articles/certification-review/"><title>تجربتي مع ⁦CPTS⁩ و⁦eCPPT⁩ و⁦OSCP+⁩</title><link rel="stylesheet" href="/_astro/DecorativeIcons.DsHveiRD.css"><link rel="stylesheet" href="/_astro/ArticlePage.BVdrAwHc.css"></head><body><svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false"><filter id="article-cover-colors" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="saturate" values="0" result="ink"></feColorMatrix><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3.5 -3.5 0 0 -0.75" result="red-mask"></feColorMatrix><feFlood flood-color="var(--brand-accent)" result="red-fill"></feFlood><feComposite in="red-fill" in2="red-mask" operator="in" result="red"></feComposite><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 3.5 -3.5 0 -0.75" result="yellow-mask"></feColorMatrix><feFlood flood-color="var(--title-accent)" result="yellow-fill"></feFlood><feComposite in="yellow-fill" in2="yellow-mask" operator="in" result="yellow"></feComposite><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 -3.5 3.5 0 -0.75" result="blue-mask"></feColorMatrix><feFlood flood-color="var(--action-accent)" result="blue-fill"></feFlood><feComposite in="blue-fill" in2="blue-mask" operator="in" result="blue"></feComposite><feMerge><feMergeNode in="ink"></feMergeNode><feMergeNode in="red"></feMergeNode><feMergeNode in="yellow"></feMergeNode><feMergeNode in="blue"></feMergeNode></feMerge></filter></svg><a href="#main-content" class="skip-link">تخطَّ إلى المحتوى</a><header class="site-header"><div class="shell site-header-inner"><a class="brand" href="/ar/" aria-label="الصفحة الرئيسية"><bdi class="brand-wordmark" lang="en" dir="ltr" aria-hidden="true">m0xa<span class="brand-tail">th</span></bdi><bdi class="brand-split" lang="en" dir="ltr" aria-hidden="true"><span>m</span><span class="brand-tail">th</span></bdi></a><nav aria-label="القائمة الرئيسية"><a href="/ar/#articles">المقالات</a><a href="/ar/#achievements">الإنجازات</a><a href="#contact">التواصل</a></nav></div></header><main id="main-content" tabindex="-1"><div class="shell article-shell" data-astro-cid-7natcuz3><nav class="article-nav" aria-label="التنقل بين المقالات" data-astro-cid-7natcuz3><a href="/ar/#articles" data-astro-cid-7natcuz3>جميع المقالات</a><span class="decorative-icons article-nav-icons" aria-hidden="true" data-decorative-icons style="--icon-sheet: url(/media/decorative-icons.webp); --extra-icon-sheet: url(/media/decorative-extra-icons.webp); --profile-logo: url(/_astro/m0xath_profile.Coenl40Y.png); --saudi-emblem: url(/media/decorative-saudi-emblem.webp)" data-astro-cid-3j7rvktr><span class="icon-cluster" data-astro-cid-3j7rvktr><span class="decorative-icon" data-decorative-icon hidden data-astro-cid-3j7rvktr></span><span class="decorative-icon" data-decorative-icon hidden data-astro-cid-3j7rvktr></span></span></span><script type="module">var e=[0,1,2,3,4,5,6,7,8],t=[...e],n=[`--brand-accent`,`--title-accent`,`--action-accent`],r=Math.floor(Math.random()*n.length),i=document.querySelectorAll(`[data-decorative-icons]`),a=[...document.querySelectorAll(`[data-decorative-icon]`)],[o]=a.splice(Math.floor(Math.random()*a.length),1),s=a[Math.floor(Math.random()*a.length)];i.forEach(i=>{let a=i.querySelectorAll(`[data-decorative-icon]`),c=Array.from(a,(e,t)=>1-t*.22+Math.random()*.1),l=Array.from(a,(e,t)=>2*(t+.15+Math.random()*.7)/a.length-1),u=0,d=0;i.style.setProperty(`--cluster-x`,`${12+Math.random()*76}%`),a.forEach((i,a)=>{if(i===o)i.classList.add(`profile-icon`);else if(i===s)i.classList.add(`saudi-emblem-icon`);else{t.length===0&&t.push(...e);let[n]=t.splice(Math.floor(Math.random()*t.length),1),r=n>=6,a=r?0:Math.floor(n/3)*100;i.classList.toggle(`extra-icon`,r),i.style.setProperty(`--icon-tile`,`${n%3*50}% ${a}%`)}let[f]=c.splice(Math.floor(Math.random()*c.length),1),[p]=l.splice(Math.floor(Math.random()*l.length),1),m=Math.round(Math.random()*44-22),h=Math.abs(m)*Math.PI/180,g=f*(Math.cos(h)+Math.sin(h)),_=a===0?0:.55+Math.random()*.9;u+=g,d+=_,i.style.setProperty(`--icon-scale`,String(f)),i.style.setProperty(`--rotated-scale`,String(g)),i.style.setProperty(`--gap-scale`,String(_)),i.style.setProperty(`--vertical-offset`,String(p)),i.style.setProperty(`--icon-tilt`,`${m}deg`),i.style.setProperty(`--float-duration`,`${3+Math.random()*1.2}s`),i.style.setProperty(`--float-delay`,`${-Math.random()*6}s`),i.style.setProperty(`--icon-color`,`var(${n[r%n.length]})`),r++,i.hidden=!1}),i.style.setProperty(`--cluster-scale`,String(u)),i.style.setProperty(`--cluster-gap-scale`,String(d))});</script></nav><article class="article-content" aria-labelledby="article-title" data-astro-cid-7natcuz3><header class="article-header" data-astro-cid-7natcuz3><div class="article-meta" data-astro-cid-7natcuz3><span class="article-category" data-astro-cid-7natcuz3>مراجعة شهادات</span><time datetime="2026-12-04" data-astro-cid-7natcuz3>4 ديسمبر 2026</time><div class="article-languages" role="group" aria-label="لغات المقال" dir="ltr" data-astro-cid-26r2lgrd><span class="article-language" lang="ar" aria-current="page" data-astro-cid-26r2lgrd="true"><span aria-hidden="true" data-astro-cid-26r2lgrd>AR</span><span class="language-name" data-astro-cid-26r2lgrd>العربية</span></span></div></div><h1 id="article-title" data-astro-cid-7natcuz3>تجربتي مع ⁦CPTS⁩ و⁦eCPPT⁩ و⁦OSCP+⁩</h1><p data-astro-cid-7natcuz3>تجربتي مع ثلاث شهادات في اختبار الاختراق، من ناحية المحتوى والتحضير لكل اختبار.</p></header><div class="article-cover" data-astro-cid-7natcuz3><img class="article-cover-art recolor-cover" src="/media/cert-review/backdrop.webp" alt="شعارات شهادات ⁦CPTS⁩ و⁦eCPPT⁩ و⁦OSCP+⁩ بين قفازات ونجوم كرتونية." decoding="async" fetchpriority="high" data-astro-cid-7natcuz3><div class="cover-badges" lang="en" dir="ltr" aria-hidden="true" data-astro-cid-f4bw6tk3><div class="cover-badge" data-astro-cid-f4bw6tk3><div class="cover-badge-disc" data-astro-cid-f4bw6tk3><img class="cover-badge-image" src="/media/cert-review/htb-cpts.webp" alt="" decoding="async" data-astro-cid-f4bw6tk3></div><span class="cover-badge-label" data-astro-cid-f4bw6tk3>HTB CPTS</span></div><div class="cover-badge" data-astro-cid-f4bw6tk3><div class="cover-badge-disc" data-astro-cid-f4bw6tk3><img class="cover-badge-image" src="/media/cert-review/ecppt.webp" alt="" decoding="async" data-astro-cid-f4bw6tk3></div><span class="cover-badge-label" data-astro-cid-f4bw6tk3>eCPPT</span></div><div class="cover-badge" data-astro-cid-f4bw6tk3><div class="cover-badge-disc dark-backing" data-astro-cid-f4bw6tk3><img class="cover-badge-image" src="/media/cert-review/oscp-plus.webp" alt="" decoding="async" data-astro-cid-f4bw6tk3></div><span class="cover-badge-label" data-astro-cid-f4bw6tk3>OSCP+</span></div></div></div><span class="decorative-icons article-middle-icons" aria-hidden="true" data-decorative-icons style="--icon-sheet: url(/media/decorative-icons.webp); --extra-icon-sheet: url(/media/decorative-extra-icons.webp); --profile-logo: url(/_astro/m0xath_profile.Coenl40Y.png); --saudi-emblem: url(/media/decorative-saudi-emblem.webp)" data-astro-cid-3j7rvktr><span class="icon-cluster" data-astro-cid-3j7rvktr><span class="decorative-icon" data-decorative-icon hidden data-astro-cid-3j7rvktr></span><span class="decorative-icon" data-decorative-icon hidden data-astro-cid-3j7rvktr></span></span></span><div class="article-body" data-astro-cid-7natcuz3><h2 id="مقارنة-سريعة">مقارنة سريعة</h2>
+<div class="cert-comparison" role="region" aria-label="مقارنة سريعة بين الشهادات" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>الشهادة</th>
+<th>الصعوبة</th>
+<th>الفائدة العلمية</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi lang="en" dir="ltr">CPTS</bdi></td>
+<td><span class="comparison-rating" role="img" aria-label="٣ من ٣">★★★</span></td>
+<td><span class="comparison-rating" role="img" aria-label="٣ من ٣">★★★</span></td>
+</tr>
+<tr>
+<td><bdi lang="en" dir="ltr">OSCP+</bdi></td>
+<td><span class="comparison-rating" role="img" aria-label="٢ من ٣">★★</span></td>
+<td><span class="comparison-rating" role="img" aria-label="٢ من ٣">★★</span></td>
+</tr>
+<tr>
+<td><bdi lang="en" dir="ltr">eCPPT</bdi></td>
+<td><span class="comparison-rating" role="img" aria-label="١ من ٣">★</span></td>
+<td><span class="comparison-rating" role="img" aria-label="٢ من ٣">★★</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="مقارنة-المحتوى-والتحضير">مقارنة المحتوى والتحضير</h2>
+<h3 id="cpts"><bdi lang="en" dir="ltr">CPTS</bdi></h3>
+<p>من ناحية المحتوى، هذه أفضل وحدة من الثلاث بالنسبة لي، وهي اللي تعلمت منها أكثر. بس التحضير لاختبارها كان أصعب شوي، لأني ما لقيت تحديات قريبة من شكل الاختبار مثل اللي موجودة لـ<bdi lang="en" dir="ltr">OSCP+</bdi>.</p>
+<p>الـ<bdi lang="en" dir="ltr">Pro Labs</bdi> ممكن تكون أقرب شي لطبيعة اختبار <bdi lang="en" dir="ltr">CPTS</bdi>. خلصت <bdi lang="en" dir="ltr">Dante Pro Lab</bdi>، ومع كذا حسّيت إن فيه فرق بين الـ<bdi lang="en" dir="ltr">lab</bdi> والاختبار.</p>
+<p>خذ في بالك إنك ممكن تحتاج تسوي <bdi lang="en" dir="ltr"><code>compile</code></bdi> لبعض الأدوات من الـ<bdi lang="en" dir="ltr">source code</bdi>. جهّز الـ<bdi lang="en" dir="ltr">build tools</bdi> على جهازك وجرّبها قبل الاختبار. مثلًا، <bdi lang="en" dir="ltr"><code>GCC</code></bdi> مع <bdi lang="en" dir="ltr"><code>MinGW-w64</code></bdi> لبناء برامج <bdi lang="en" dir="ltr">Windows</bdi> المكتوبة بـ<bdi lang="en" dir="ltr">C</bdi> أو <bdi lang="en" dir="ltr">C++</bdi>.</p>
+<h4 id="قراءة-الـshare-permissions">قراءة الـ<bdi lang="en" dir="ltr">share permissions</bdi></h4>
+<p>من الأشياء اللي تعلمتها في <bdi lang="en" dir="ltr">CPTS</bdi> إني أقرأ الـ<bdi lang="en" dir="ltr">output</bdi> حق <bdi lang="en" dir="ltr"><code>nxc</code></bdi> بهدوء. أبدأ بالأسماء وأميّز الـ<bdi lang="en" dir="ltr">default shares</bdi> على الـ<bdi lang="en" dir="ltr">DC</bdi>، مثل <bdi lang="en" dir="ltr"><code>NETLOGON</code></bdi> و<bdi lang="en" dir="ltr"><code>SYSVOL</code></bdi>. بعدها أشوف وش الـ<bdi lang="en" dir="ltr">permissions</bdi> اللي عند حسابي على كل <bdi lang="en" dir="ltr">share</bdi>.</p>
+<p>هذا مثال افتراضي لجدول الـ<bdi lang="en" dir="ltr">shares</bdi> اللي يطلع مع خيار <bdi lang="en" dir="ltr"><code>--shares</code></bdi>.</p>
+<div lang="en" dir="ltr">
+<pre class="astro-code black-and-white" style="background-color:#000000;color:#ffffff; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Share          Permissions    Remark</span></span>
+<span class="line"><span>-----          -----------    ------</span></span>
+<span class="line"><span>NETLOGON       READ           Logon server share</span></span>
+<span class="line"><span>SYSVOL         READ           Logon server share</span></span>
+<span class="line"><span>Documentation  READ           Team documentation</span></span>
+<span class="line"><span>TeamDrop       READ,WRITE     Team handoff folder</span></span></code></pre>
+</div>
+<p>إذا شفت <bdi lang="en" dir="ltr"><code>READ</code></bdi>، فهذه صلاحية قراءة. أما <bdi lang="en" dir="ltr"><code>READ,WRITE</code></bdi> فتستاهل أوقف عندها، خصوصًا لو الـ<bdi lang="en" dir="ltr">share</bdi> المفروض يكون <bdi lang="en" dir="ltr">read-only</bdi>. أسأل نفسي هل الحساب يحتاج <bdi lang="en" dir="ltr"><code>WRITE</code></bdi> فعلًا، أو إن الـ<bdi lang="en" dir="ltr">permissions</bdi> أوسع من المطلوب؟</p>
+<h3 id="oscp"><bdi lang="en" dir="ltr">OSCP+</bdi></h3>
+<p>في التحضير عندك تحديات <bdi lang="en" dir="ltr">OSCP A</bdi> و<bdi lang="en" dir="ltr">OSCP B</bdi> و<bdi lang="en" dir="ltr">OSCP C</bdi>. تقدر تتدرّب فيها على شي قريب من شكل الاختبار.</p>
+<p>من ناحية المحتوى، فيه وحدات مفيدة مثل وحدة <bdi lang="en" dir="ltr">AWS</bdi>، بس ما أتوقع إن هالموضوع يجي في الاختبار. إذا كنت مضغوط بالوقت، ممكن تتخطّى الوحدة مؤقتًا وتركّز على المواضيع الأقرب لشكل الاختبار.</p>
+<h3 id="ecppt"><bdi lang="en" dir="ltr">eCPPT</bdi></h3>
+<p>هذه كانت أخف وحدة فيهم بالنسبة لي. دخلت اختبارها وأنا معتمد على مذاكرتي لـ<bdi lang="en" dir="ltr">CPTS</bdi>.</p>
+<h2 id="موقف-من-اختبار-oscp">موقف من اختبار <bdi lang="en" dir="ltr">OSCP</bdi></h2>
+<h3 id="مشكلة-مع-mimikatzexe">مشكلة مع <bdi lang="en" dir="ltr"><code>mimikatz.exe</code></bdi></h3>
+<p>في الاختبار علقت شوي مع <bdi lang="en" dir="ltr"><code>mimikatz.exe</code></bdi>، وكانت تطلع لي هالرسالة.</p>
+<div lang="en" dir="ltr">
+<pre class="astro-code black-and-white" style="background-color:#000000;color:#ffffff; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>ERROR kuhl_m_sekurlsa_acquireLSA ; Logon list</span></span></code></pre>
+</div>
+<p>لقيت <a href="https://prathameshbagul.medium.com/a-fix-for-error-kuhl-m-sekurlsa-acquirelsa-logon-list-6c599fb6ad39" target="_blank" rel="noopener">مقال</a> يرجّح إن المشكلة من نسخة الأداة. ضيّعت وقت كثير وأنا أجرّب نسخ مختلفة من <bdi lang="en" dir="ltr"><code>mimikatz.exe</code></bdi>، وحتى بعد ما جرّبت <bdi lang="en" dir="ltr"><code>procdump.exe</code></bdi> طلع لي نفس الـ<bdi lang="en" dir="ltr">error</bdi>.</p>
+<p>وقتها شكّيت إن نسخة <bdi lang="en" dir="ltr">Windows</bdi> على الـ<bdi lang="en" dir="ltr">workstations</bdi> ممكن يكون لها علاقة. في النهاية اضطريت أنتقل للتكنيك اللي بعده، وإلى الآن ما عرفت السبب.</p>
+<h3 id="وش-تعلمت-من-هالموقف">وش تعلمت من هالموقف؟</h3>
+<ul>
+<li><strong>جرّب نفس الشي بطريقة ثانية.</strong> أحيانًا تغيير الأداة يعطيك رسالة أوضح.</li>
+<li><strong>إذا بقيت عالق، انتقل للي بعده.</strong> وقت الاختبار محدود، فلا تضيّعه كله على مشكلة وحدة.</li>
+</ul>
+<h2 id="نصيحتي-للمذاكرة">نصيحتي للمذاكرة</h2>
+<p>للمذاكرة بشكل عام، أنصح بـ<a href="https://0xdf.gitlab.io/cheatsheets/offsec" target="_blank" rel="noopener">قائمة <bdi lang="en" dir="ltr">0xdf</bdi></a>. فيها تحديات وشروحات لحلولها <bdi lang="en" dir="ltr">(writeups)</bdi>. تعطيك فكرة عن التقنيات اللي ممكن تقابلها في الاختبار، وتساعدك ترتّب أفكارك لما تواجه تحدّي جديد.</p>
+<h2 id="الـreporting-والـnote-taking">الـ<bdi lang="en" dir="ltr">reporting</bdi> والـ<bdi lang="en" dir="ltr">note-taking</bdi></h2>
+<p>للـ<bdi lang="en" dir="ltr">reporting</bdi> أنصح بـ<a href="https://sysreptor.com/" target="_blank" rel="noopener"><bdi lang="en" dir="ltr">SysReptor</bdi></a>.</p>
+<blockquote>
+<p>للـ<bdi lang="en" dir="ltr">note-taking</bdi> أنصح بـ<a href="https://obsidian.md/" target="_blank" rel="noopener"><bdi lang="en" dir="ltr">Obsidian</bdi></a>. تعلّم شوي <bdi lang="en" dir="ltr">Markdown</bdi> قبل الاختبار، لأنه يفيدك في ترتيب ملاحظاتك وأنت تشتغل وفي كتابة التقرير.</p>
+</blockquote>
+<h2 id="روابط-الشهادات">روابط الشهادات</h2>
+<ul>
+<li><a href="https://academy.hackthebox.com/preview/certifications/htb-certified-penetration-testing-specialist" target="_blank" rel="noopener">شهادة <bdi lang="en" dir="ltr">CPTS</bdi> من <bdi lang="en" dir="ltr">Hack The Box</bdi></a></li>
+<li><a href="https://ine.com/security/certifications/ecppt-certification" target="_blank" rel="noopener">شهادة <bdi lang="en" dir="ltr">eCPPT</bdi> من <bdi lang="en" dir="ltr">INE</bdi></a></li>
+<li><a href="https://www.offsec.com/courses/pen-200/" target="_blank" rel="noopener">شهادة <bdi lang="en" dir="ltr">OSCP+</bdi> من <bdi lang="en" dir="ltr">OffSec</bdi></a></li>
+</ul>
+</div></article><span class="decorative-icons article-footer-icons" aria-hidden="true" data-decorative-icons style="--icon-sheet: url(/media/decorative-icons.webp); --extra-icon-sheet: url(/media/decorative-extra-icons.webp); --profile-logo: url(/_astro/m0xath_profile.Coenl40Y.png); --saudi-emblem: url(/media/decorative-saudi-emblem.webp)" data-astro-cid-3j7rvktr><span class="icon-cluster" data-astro-cid-3j7rvktr><span class="decorative-icon" data-decorative-icon hidden data-astro-cid-3j7rvktr></span><span class="decorative-icon" data-decorative-icon hidden data-astro-cid-3j7rvktr></span></span></span></div></main><footer class="shell site-footer" id="contact" tabindex="-1"><nav aria-label="روابط التذييل"><a href="https://x.com/m0xath" lang="en" aria-label="X · @m0xath">X</a><a href="https://www.linkedin.com/in/moathaloufi/" lang="en">LinkedIn</a><a href="https://app.hackthebox.com/users/2371512?profile-top-tab=machines&amp;ownership-period=1M&amp;profile-bottom-tab=prolabs" lang="en">Hack The Box</a></nav><a class="language-switch" href="/" lang="en" hreflang="en">English</a></footer></body></html>
